@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio · Sistemas y Desarrollo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sobrio, nocturno, seguro de sí mismo; un técnico que muestra su trabajo sin adornos
+   IDEA: la tarjeta identificativa de empresa colgada de su cinta, como acreditación de soporte
+   PICTURE: tarjeta con cinta que se balancea en la portada, con foto, nombre y puesto
+   COLOUR and TYPE: negro carbón, grises, un azul eléctrico de acento; Syne 800 + Inter
+   LAYOUT: bienvenida → portada → sobre mí con trayectoria → portfolio con pestañas → contacto */
+:root{color-scheme:dark;--bg:#0b0b0c;--bg2:#121214;--card:#17171a;--line:#26262b;--ink:#f2f2f3;--mute:#9a9aa2;--dim:#5d5d66;--acc:#4c8dff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Syne,Inter,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(56px,8vw,110px) 0}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;transition:border-color .2s,background .2s}
+.btn:hover{border-color:#44444c}.btn.pri{background:var(--ink);color:#0b0b0c;border-color:var(--ink)}
+.btn:focus-visible,.tab:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* Bienvenida */
+#bienvenida{height:100vh;height:100svh;background:#000;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden}
+#bienvenida .in{will-change:opacity,transform}
+#bienvenida .ic{display:flex;gap:18px;justify-content:center;color:var(--mute);margin-bottom:22px}
+#bienvenida h1{font-size:clamp(30px,5.5vw,56px)}
+#bienvenida p{color:var(--dim);font-size:15px;margin-top:14px}
+#bienvenida .in>*{animation:rise .9s ease both}#bienvenida .in>:nth-child(2){animation-delay:.15s}#bienvenida .in>:nth-child(3){animation-delay:.3s}
+.hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);color:var(--dim);font-size:13px;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:44px}
+.hint svg{animation:bob 1.6s ease-in-out infinite}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes bob{50%{transform:translateY(6px)}}
+.js .rv{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.on{opacity:1;transform:none}
+
+/* Navegación */
+nav{position:sticky;top:0;z-index:20;background:rgba(11,11,12,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:12px;flex-wrap:wrap}
+.logo{font:800 18px Syne,sans-serif;text-decoration:none}.logo b{color:var(--acc)}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{display:block;padding:10px 12px;border-radius:8px;color:var(--mute);text-decoration:none;font-size:15px}
+nav ul a:hover,nav ul a.on{color:var(--ink);background:var(--card)}
+.lang{display:flex;align-items:center;gap:4px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding-left:10px;color:var(--mute);position:relative}
+.lang:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+.lang select{appearance:none;-webkit-appearance:none;background:none;border:0;color:var(--ink);font:600 14px Inter,sans-serif;min-height:40px;padding:0 30px 0 4px;cursor:pointer;outline:0;max-width:170px}
+.lang::after{content:"";position:absolute;right:12px;top:50%;width:7px;height:7px;border:solid var(--mute);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.lang option{background:#121214;color:#f2f2f3}
+#gt,.goog-te-banner-frame,.skiptranslate iframe,#goog-gt-tt,.goog-te-balloon-frame{display:none!important}
+body{top:0!important}font{background:none!important;box-shadow:none!important}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;visibility:hidden;z-index:60;max-width:min(520px,92vw);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-size:14px;color:#d8d8dc;box-shadow:0 20px 50px -10px #000;transition:.3s}
+#toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}#toast a{color:var(--acc);font-weight:600;margin-left:6px}
+[data-i]{transition:opacity .18s}body.fade [data-i],body.fade #panel{opacity:.15}
+
+/* Portada */
+.hero{min-height:calc(100vh - 64px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:40px;padding:40px 0 60px;background:radial-gradient(60% 70% at 75% 20%,#1b1b20 0,transparent 70%)}
+.hero h1{font-size:clamp(40px,7vw,84px)}.hero h1 span{display:block;color:#4a4a52}
+.kick{color:var(--mute);font-size:15px;margin:0 0 18px;display:flex;align-items:center;gap:10px}
+.kick i{width:8px;height:8px;border-radius:50%;background:#35d07f;box-shadow:0 0 0 4px rgba(53,208,127,.15)}
+.hero p.lead{color:var(--mute);max-width:56ch;margin:22px 0 26px;font-size:17px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.tags span{font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--bg2)}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.badgezone{position:relative;height:clamp(460px,64vh,600px);touch-action:pan-y}
+.strap{position:absolute;left:0;top:0;width:22px;height:200px;transform-origin:50% 0;background:repeating-linear-gradient(180deg,#1e1e23 0 14px,#2a2a31 14px 28px);border-radius:3px;box-shadow:0 0 0 1px #000 inset}
+.idcard{position:absolute;left:0;top:0;transform-origin:50% 0;display:flex;flex-direction:column;align-items:center;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.idcard.drag{cursor:grabbing}.idcard img{pointer-events:none}
+.clip{width:34px;height:16px;border-radius:5px;background:linear-gradient(#cfcfd6,#6c6c74)}
+.ring{width:14px;height:18px;border:3px solid #9b9ba3;border-top:0;border-radius:0 0 8px 8px}
+.badge{width:clamp(220px,24vw,270px);border-radius:18px;background:linear-gradient(160deg,#f4f4f5,#d9d9de);color:#111;padding:16px 16px 18px;box-shadow:0 40px 70px -20px #000,0 0 0 1px rgba(255,255,255,.3) inset;margin-top:-2px}
+.grabtip{position:absolute;right:0;top:4px;color:var(--dim);font-size:13px;display:flex;gap:6px;align-items:center}
+.badge .hole{width:46px;height:8px;border-radius:6px;background:#bdbdc4;margin:0 auto 14px}
+.photo{aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,#2a2a30,#0f0f12);display:grid;place-items:center}
+.photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.photo .ini{font:800 64px Syne,sans-serif;color:#e8e8ea}
+.badge h3{font-size:19px;margin-top:14px}.badge small{display:block;color:#555;font-size:13px;margin-top:4px}
+.badge .bar{height:22px;margin-top:12px;background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 4px,#111 4px 5px,transparent 5px 8px);opacity:.75}
+
+/* Sobre mí */
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.about h2{font-size:clamp(36px,5vw,56px)}
+.about p{color:var(--mute);max-width:62ch}
+.quote{border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:14px 18px;font-style:italic;color:#c9c9cf;margin:22px 0 26px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font:800 clamp(28px,4vw,40px) Syne,sans-serif}
+.stat span{color:var(--mute);font-size:14px}
+.tl{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.tl li{position:relative;padding:0 0 26px 24px}
+.tl li::before{content:"";position:absolute;left:-5px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.tl h3{font:600 17px Inter,sans-serif}.tl .co{color:var(--ink)}.tl small{color:var(--dim);font-size:13px}
+.tl p{margin:6px 0 0;font-size:15px}
+.side h3.t{font-size:22px;margin-bottom:22px}
+
+/* Portfolio */
+.center{text-align:center}
+.center h2{font-size:clamp(36px,5vw,56px)}
+.center p{color:var(--mute);margin:12px auto 0;max-width:56ch}
+.tabs{display:flex;justify-content:center;gap:6px;margin:34px auto 36px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:6px;width:max-content;max-width:100%;flex-wrap:wrap}
+.tab{min-height:44px;padding:0 22px;border:0;border-radius:10px;background:none;color:var(--mute);font:600 15px Inter,sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:#3a3a42}
+.thumb{height:150px;display:grid;place-items:center;background:radial-gradient(70% 90% at 30% 20%,#25252c,#111114);color:#d5d5da;border-bottom:1px solid var(--line)}
+.thumb svg{width:54px;height:54px;stroke-width:1.3}
+.card .body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font:600 17px Inter,sans-serif}
+.card p{color:var(--mute);font-size:15px;margin:0;flex:1}
+.card .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips span{font-size:12px;color:var(--mute);background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.card .btn{min-height:38px;padding:0 14px;font-size:14px}
+.cert .thumb{background:radial-gradient(70% 90% at 30% 20%,#1d2433,#101218)}
+.stack{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px;max-width:900px;margin:0 auto}
+.tech{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 10px;text-align:center;transition:transform .2s}
+.tech:hover{transform:translateY(-3px)}
+.tech b{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 10px;border-radius:12px;font:800 15px Syne,sans-serif;color:#fff}
+.tech span{font-size:14px;color:var(--mute)}
+.note{color:var(--dim);font-size:13px;text-align:center;margin-top:22px}
+
+/* Modal */
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--bg2);color:var(--ink);padding:0;width:min(640px,92vw);max-height:88vh}
+dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
+.md{padding:28px}.md h2{font-size:28px;margin-bottom:12px}.md p{color:var(--mute)}
+.md ul{color:#c9c9cf;padding-left:20px}.md li{margin:6px 0}
+.md h4{margin:20px 0 8px;font-size:14px;color:var(--dim);font-weight:600}
+.x{float:right;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+
+/* Contacto */
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;margin-top:40px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px)}
+.panel h3{font-size:24px}.panel>p{color:var(--mute);margin:8px 0 22px;font-size:15px}
+label{display:block;font-size:14px;color:var(--mute);margin:0 0 6px}
+input,textarea{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+textarea{min-height:130px;resize:vertical}
+.ok{display:none;margin-top:12px;font-size:14px;color:#c9c9cf;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px}
+.links{display:grid;gap:10px}
+.links a{display:flex;align-items:center;gap:14px;min-height:60px;padding:10px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);text-decoration:none;transition:border-color .2s}
+.links a:hover{border-color:#44444c}.links small{display:block;color:var(--dim);font-size:13px}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;padding:26px 0;text-align:center}
+
+@media(max-width:860px){
+ .hero{grid-template-columns:1fr;min-height:auto;padding-top:20px}
+ .badgezone{order:-1;height:440px}.grabtip{display:none}
+ .about,.contact{grid-template-columns:1fr}
+}
+@media(max-width:600px){nav .wrap{padding-block:6px;row-gap:0}.logo{order:1}.lang{order:2}nav ul{order:3;width:100%;justify-content:space-between}nav ul a{padding:10px 8px;font-size:14px}.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.stat{padding:14px 10px}.stat span{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<section id="bienvenida">
+ <div class="in" id="introIn">
+  <div class="ic">
+   <svg class="i" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>
+   <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+   <svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+  </div>
+  <h1 data-i="intro.h">Bienvenido a mi<br>portfolio</h1>
+  <p data-i="intro.sub">Sistemas · Soporte IT · Desarrollo</p>
+ </div>
+ <a class="hint" id="hint" href="#inicio"><span data-i="intro.hint">Desliza para ver más</span><svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></a>
+</section>
+
+<nav>
+ <div class="wrap">
+  <a class="logo notranslate" translate="no" href="#bienvenida">roberto<b>.</b>gonzález</a>
+  <ul>
+   <li><a href="#inicio" class="on" data-i="nav.home">Inicio</a></li>
+   <li><a href="#sobre-mi" data-i="nav.about">Sobre mí</a></li>
+   <li><a href="#portfolio">Portfolio</a></li>
+   <li><a href="#contacto" data-i="nav.contact">Contacto</a></li>
+  </ul>
+  <label class="lang notranslate" translate="no"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><select id="langSel" aria-label="Idioma / Language"></select></label>
+ </div>
+</nav>
+
+<header id="inicio" class="wrap">
+ <div class="hero">
+  <div class="rv">
+   <p class="kick"><i></i><span data-i="hero.kick">Disponible para proyectos freelance</span></p>
+   <h1 data-i="hero.h">Técnico de Sistemas<span>&amp; Desarrollador</span></h1>
+   <p class="lead" data-i="hero.lead">Casi 5 años resolviendo incidencias, implantando sistemas y haciendo que la tecnología funcione para las personas que la usan. Back end en Java, webs a medida y apps que resuelven problemas reales del día a día.</p>
+   <div class="tags"><span data-i="tag.sup">Soporte N1/N2</span><span data-i="tag.ku">Key user SGA</span><span>Java</span><span data-i="tag.web">Desarrollo web</span><span>Android</span><span>Homelab</span></div>
+   <div class="row">
+    <a class="btn pri" href="#portfolio" data-i="btn.proj">Ver proyectos</a>
+    <a class="btn" href="#contacto" data-i="btn.contact">Contactar</a>
+   </div>
+  </div>
+  <div class="badgezone rv" id="bz">
+   <div class="strap" id="strap"></div>
+   <div class="idcard" id="idc" data-ia="aria.card" aria-label="Tarjeta identificativa: arrástrala con el cursor">
+    <div class="clip"></div><div class="ring"></div>
+    <div class="badge">
+     <div class="hole"></div>
+     <!-- FOTO: sustituye el div .ini por <img src="foto.jpg" alt="Roberto González"> -->
+     <div class="photo"><img src="foto.jpg" alt="Roberto González" draggable="false"></div>
+     <h3>Roberto González</h3>
+     <small data-i="badge.role">Técnico de Sistemas · Ourense</small>
+     <div class="bar"></div>
+    </div>
+   </div>
+   <div class="grabtip"><svg class="i" viewBox="0 0 24 24"><path d="M8 13V5a1.5 1.5 0 0 1 3 0v6m0-1V4a1.5 1.5 0 0 1 3 0v6m0-1a1.5 1.5 0 0 1 3 0v2m0 0a1.5 1.5 0 0 1 3 0v4a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-2.7L4.5 15a1.6 1.6 0 0 1 2.6-1.8L8 14"/></svg><span data-i="grab">Agárrala y muévela</span></div>
+  </div>
+ </div>
+</header>
+
+<section id="sobre-mi" class="band" style="background:var(--bg2);border-block:1px solid var(--line)">
+ <div class="wrap about">
+  <div class="rv">
+   <h2>Roberto González</h2>
+   <p style="margin-top:20px" data-i="about.p1">Técnico de soporte con perfil de desarrollo. Trabajo como Técnico Especialista de Soporte a Usuarios N1/N2 y soy key user del nuevo SGA de la empresa, en el que participo desde el primer día de la implantación: configuración, resolución de errores y coordinación con proveedores.</p>
+   <p data-i="about.p2">Me formé en Sistemas Microinformáticos y Redes y en Desarrollo de Aplicaciones Web, y fuera del trabajo construyo webs, apps y mi propio servidor en casa. Me gusta entender cómo funciona todo, de la red a la interfaz.</p>
+   <div class="quote" data-i="about.q">"Si algo falla, lo arreglo. Si algo se repite, lo automatizo."</div>
+   <div class="row">
+    <!-- Cambia "#" por el enlace a tu CV en PDF -->
+    <a class="btn pri" href="#"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg><span data-i="btn.cv">Descargar CV</span></a>
+    <a class="btn" href="#portfolio" data-i="btn.proj">Ver proyectos</a>
+   </div>
+   <div class="stats rv">
+    <div class="stat"><b>5</b><span data-i="st.y">años en soporte IT</span></div>
+    <div class="stat"><b id="np">0</b><span data-i="st.p">proyectos</span></div>
+    <div class="stat"><b>2</b><span data-i="st.t">titulaciones</span></div>
+   </div>
+  </div>
+  <div class="side rv">
+   <h3 class="t" data-i="tl.t">Trayectoria</h3>
+   <ul class="tl">
+    <li><h3 data-i="tl1.h">Técnico Especialista de Soporte N1/N2</h3><small><span class="co">Adolfo Domínguez</span> · Ourense</small><p data-i="tl1.p">Soporte a usuarios y key user del SGA. Enlace con proveedores en la gestión y resolución de incidencias.</p></li>
+    <li><h3 data-i="tl2.h">Técnico de campo y técnico informático</h3><small><span class="co">Indra</span></small><p data-i="tl2.p">Intervenciones in situ, mantenimiento de equipos y resolución de incidencias.</p></li>
+    <li><h3 data-i="tl3.h">Desarrollo de Aplicaciones Web</h3><small><span class="co">HACK A BOSS</span></small><p data-i="tl3.p">Bootcamp de desarrollo con perfil back end en Java.</p></li>
+    <li><h3 data-i="tl4.h">Sistemas Microinformáticos y Redes</h3><small><span class="co">CIFP A Carballeira</span></small><p data-i="tl4.p">Hardware, sistemas operativos, redes y servicios.</p></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section id="portfolio" class="band">
+ <div class="wrap">
+  <div class="center rv">
+   <h2>Portfolio</h2>
+   <p data-i="port.sub">Proyectos, formación y tecnologías con las que trabajo.</p>
+  </div>
+  <div class="tabs rv" role="tablist">
+   <button class="tab" role="tab" aria-selected="true" data-t="proj" data-i="tab.proj">Proyectos</button>
+   <button class="tab" role="tab" aria-selected="false" data-t="cert" data-i="tab.cert">Formación</button>
+   <button class="tab" role="tab" aria-selected="false" data-t="tech" data-i="tab.tech">Tecnologías</button>
+  </div>
+  <div id="panel"></div>
+ </div>
+</section>
+
+<section id="contacto" class="band" style="background:var(--bg2);border-top:1px solid var(--line)">
+ <div class="wrap">
+  <div class="center rv">
+   <h2 data-i="nav.contact">Contacto</h2>
+   <p data-i="ct.sub">¿Tienes un proyecto, una web que mejorar o un sistema que poner a punto? Escríbeme.</p>
+  </div>
+  <div class="contact">
+   <form class="panel rv" id="f">
+    <h3 data-i="f.h">Envíame un mensaje</h3>
+    <p data-i="f.p">Te respondo en menos de 24 horas.</p>
+    <label for="n" data-i="f.n">Nombre</label><input id="n" required autocomplete="name">
+    <label for="e">Email</label><input id="e" type="email" required autocomplete="email">
+    <label for="m" data-i="f.m">Mensaje</label><textarea id="m" required></textarea>
+    <button class="btn pri" type="submit"><svg class="i" viewBox="0 0 24 24"><path d="m4 12 16-8-6 16-3-7-7-1Z"/></svg><span data-i="f.b">Preparar email</span></button>
+    <div class="ok" id="ok"></div>
+   </form>
+   <div class="panel rv" style="transition-delay:.12s">
+    <h3 data-i="l.h">Conecta conmigo</h3>
+    <p data-i="l.p">Redes y perfiles profesionales.</p>
+    <!-- Cambia los href por tus enlaces reales -->
+    <div class="links">
+     <a href="https://www.linkedin.com/in/roberto-gonz%C3%A1lez-b0801a178/"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><span>LinkedIn<small data-i="l.li">Perfil profesional</small></span></a>
+     <a href="https://github.com/Roberto331"><svg class="i" viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2-6-2m12 4v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><span>GitHub<small data-i="l.gh">Código y proyectos</small></span></a>
+     <a href="https://www.fiverr.com/roberto33_"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>Fiverr<small data-i="l.fv">Webs a medida</small></span></a>
+     <a href="mailto:roberto.gonzalez.fernandes@gmail.com"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email<small id="mail">roberto.gonzalez.fernandes@gmail.com</small></span></a>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer><div class="wrap">© 2026 Roberto González · Ourense</div></footer>
+
+<div id="gt"></div>
+<dialog id="dlg"><div class="md" id="mdc"></div></dialog>
+
+<script>
+{
+const EMAIL='roberto.gonzalez.fernandes@gmail.com';
+const IC={
+ tablet:'<path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M11 18h2"/>',
+ box:'<path d="M3 7l9-4 9 4-9 4-9-4Z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/>',
+ phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+ server:'<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/>',
+ web:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/>',
+ cap:'<path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>'
+};
+const ico=k=>`<svg class="i" viewBox="0 0 24 24">${IC[k]}</svg>`;
+/* ===== Textos en tres idiomas: edita aquí ===== */
+const I18N={
+es:{
+ title:'Portfolio · Sistemas y Desarrollo',
+ 'intro.h':'Bienvenido a mi<br>portfolio','intro.sub':'Sistemas · Soporte IT · Desarrollo','intro.hint':'Desliza para ver más',
+ 'nav.home':'Inicio','nav.about':'Sobre mí','nav.contact':'Contacto',
+ 'hero.kick':'Disponible para proyectos freelance','hero.h':'Técnico de Sistemas<span>&amp; Desarrollador</span>',
+ 'hero.lead':'Casi 5 años resolviendo incidencias, implantando sistemas y haciendo que la tecnología funcione para las personas que la usan. Back end en Java, webs a medida y apps que resuelven problemas reales del día a día.',
+ 'tag.sup':'Soporte N1/N2','tag.ku':'Key user SGA','tag.web':'Desarrollo web',
+ 'btn.proj':'Ver proyectos','btn.contact':'Contactar','btn.cv':'Descargar CV',
+ 'aria.card':'Tarjeta identificativa: arrástrala con el cursor','badge.role':'Técnico de Sistemas · Ourense','grab':'Agárrala y muévela',
+ 'about.p1':'Técnico de soporte con perfil de desarrollo. Trabajo como Técnico Especialista de Soporte a Usuarios N1/N2 y soy key user del nuevo SGA de la empresa, en el que participo desde el primer día de la implantación: configuración, resolución de errores y coordinación con proveedores.',
+ 'about.p2':'Me formé en Sistemas Microinformáticos y Redes y en Desarrollo de Aplicaciones Web, y fuera del trabajo construyo webs, apps y mi propio servidor en casa. Me gusta entender cómo funciona todo, de la red a la interfaz.',
+ 'about.q':'"Si algo falla, lo arreglo. Si algo se repite, lo automatizo."',
+ 'st.y':'años en soporte IT','st.p':'proyectos','st.t':'titulaciones','tl.t':'Trayectoria',
+ 'tl1.h':'Técnico Especialista de Soporte N1/N2','tl1.p':'Soporte a usuarios y key user del SGA. Enlace con proveedores en la gestión y resolución de incidencias.',
+ 'tl2.h':'Técnico de campo y técnico informático','tl2.p':'Intervenciones in situ, mantenimiento de equipos y resolución de incidencias.',
+ 'tl3.h':'Desarrollo de Aplicaciones Web','tl3.p':'Bootcamp de desarrollo con perfil back end en Java.',
+ 'tl4.h':'Sistemas Microinformáticos y Redes','tl4.p':'Hardware, sistemas operativos, redes y servicios.',
+ 'port.sub':'Proyectos, formación y tecnologías con las que trabajo.','tab.proj':'Proyectos','tab.cert':'Formación','tab.tech':'Tecnologías',
+ note:'Las descripciones son un borrador: ajústalas a tus proyectos y añade capturas o enlaces a GitHub.',
+ 'ct.sub':'¿Tienes un proyecto, una web que mejorar o un sistema que poner a punto? Escríbeme.',
+ 'f.h':'Envíame un mensaje','f.p':'Te respondo en menos de 24 horas.','f.n':'Nombre','f.m':'Mensaje','f.b':'Preparar email',
+ 'l.h':'Conecta conmigo','l.p':'Redes y perfiles profesionales.','l.li':'Perfil profesional','l.gh':'Código y proyectos','l.fv':'Webs a medida',
+ det:'Detalles →',feat:'Características principales',close:'Cerrar','tk.Redes':'Redes',
+ 'mail.s':'Contacto desde el portfolio: ','mail.ok':'Se abrirá tu programa de correo con el mensaje preparado. Si no se abre, escribe a ',
+ proj:[
+  ['App kiosco para tablets de almacén','App Android que abre la web del sistema de gestión de almacén a pantalla completa en las tablets de los operarios.',['Android','WebView'],['Pantalla completa sin barras del sistema','Acceso directo a la web del SGA al arrancar','Pensada para uso diario de operarios en almacén','Instalación sencilla en todos los dispositivos']],
+  ['Implantación de un SGA','Key user del nuevo sistema de gestión de almacén desde el primer día: configuración, errores y coordinación con el proveedor.',['SGA','Soporte','Formación'],['Detección y seguimiento de incidencias con el proveedor','Configuración del sistema junto al equipo de implantación','Manual de soporte para formar a nuevos compañeros','Punto de referencia para los usuarios del sistema']],
+  ['App móvil multiplataforma','Aplicación para Android e iOS con back end alojado en mi propio servidor.',['Android','iOS','Autoalojado'],['Una sola base de código para Android e iOS','Servidor propio sin depender de servicios de pago','Desarrollo y despliegue de principio a fin']],
+  ['Homelab con CasaOS','Servidor casero donde despliego y pruebo servicios y proyectos personales.',['Linux','CasaOS','Docker'],['Servicios autoalojados en contenedores','Entorno de pruebas para mis proyectos','Administración y mantenimiento propios']],
+  ['Webs a medida','Páginas web completas para clientes freelance, desde el diseño hasta la publicación.',['HTML','CSS','JavaScript'],['Diseño adaptado a móvil','Publicación y dominio','Mantenimiento posterior']]
+ ],
+ cert:[['Desarrollo de Aplicaciones Web','Bootcamp de desarrollo web con especialización back end en Java.'],['Sistemas Microinformáticos y Redes','Ciclo de grado medio: montaje y mantenimiento de equipos, sistemas operativos, redes y servicios.']]
+},
+en:{
+ title:'Portfolio · Systems & Development',
+ 'intro.h':'Welcome to my<br>portfolio','intro.sub':'Systems · IT Support · Development','intro.hint':'Scroll to see more',
+ 'nav.home':'Home','nav.about':'About','nav.contact':'Contact',
+ 'hero.kick':'Available for freelance projects','hero.h':'Systems Technician<span>&amp; Developer</span>',
+ 'hero.lead':'Almost 5 years solving incidents, rolling out systems and making technology work for the people who use it. Java back end, custom websites and apps that solve real everyday problems.',
+ 'tag.sup':'L1/L2 Support','tag.ku':'WMS key user','tag.web':'Web development',
+ 'btn.proj':'View projects','btn.contact':'Get in touch','btn.cv':'Download CV',
+ 'aria.card':'ID badge: drag it with your cursor','badge.role':'Systems Technician · Ourense','grab':'Grab it and move it',
+ 'about.p1':'Support technician with a development background. I work as an L1/L2 User Support Specialist and I am the key user of the company’s new warehouse management system (WMS), involved since day one of the rollout: configuration, troubleshooting and coordination with vendors.',
+ 'about.p2':'I trained in Microcomputer Systems and Networks and in Web Application Development, and outside work I build websites, apps and my own home server. I like understanding how everything works, from the network to the interface.',
+ 'about.q':'"If something breaks, I fix it. If something repeats, I automate it."',
+ 'st.y':'years in IT support','st.p':'projects','st.t':'qualifications','tl.t':'Experience',
+ 'tl1.h':'L1/L2 User Support Specialist','tl1.p':'User support and WMS key user. Liaison with vendors for incident management and resolution.',
+ 'tl2.h':'Field technician and IT technician','tl2.p':'On-site interventions, equipment maintenance and incident resolution.',
+ 'tl3.h':'Web Application Development','tl3.p':'Development bootcamp with a Java back-end focus.',
+ 'tl4.h':'Microcomputer Systems and Networks','tl4.p':'Hardware, operating systems, networks and services.',
+ 'port.sub':'Projects, education and the technologies I work with.','tab.proj':'Projects','tab.cert':'Education','tab.tech':'Tech stack',
+ note:'Descriptions are a draft: adjust them to your projects and add screenshots or GitHub links.',
+ 'ct.sub':'Have a project, a website to improve or a system to tune up? Write to me.',
+ 'f.h':'Send me a message','f.p':'I reply within 24 hours.','f.n':'Name','f.m':'Message','f.b':'Prepare email',
+ 'l.h':'Connect with me','l.p':'Social and professional profiles.','l.li':'Professional profile','l.gh':'Code and projects','l.fv':'Custom websites',
+ det:'Details →',feat:'Key features',close:'Close','tk.Redes':'Networking',
+ 'mail.s':'Contact from portfolio: ','mail.ok':'Your email app will open with the message ready. If it doesn’t, write to ',
+ proj:[
+  ['Kiosk app for warehouse tablets','Android app that opens the warehouse management system’s web interface in full screen on operators’ tablets.',['Android','WebView'],['Full screen with no system bars','Opens the WMS web app straight on launch','Built for daily use by warehouse operators','Easy installation on every device']],
+  ['WMS rollout','Key user of the new warehouse management system from day one: configuration, troubleshooting and vendor coordination.',['WMS','Support','Training'],['Detecting and tracking incidents with the vendor','Configuring the system alongside the rollout team','Support manual to train new colleagues','Go-to person for the system’s users']],
+  ['Cross-platform mobile app','App for Android and iOS with a back end hosted on my own server.',['Android','iOS','Self-hosted'],['Single codebase for Android and iOS','Own server, no paid services needed','End-to-end development and deployment']],
+  ['Homelab with CasaOS','Home server where I deploy and test services and personal projects.',['Linux','CasaOS','Docker'],['Self-hosted services in containers','Test environment for my projects','Self-managed administration and maintenance']],
+  ['Custom websites','Complete websites for freelance clients, from design to launch.',['HTML','CSS','JavaScript'],['Mobile-friendly design','Publishing and domain setup','Ongoing maintenance']]
+ ],
+ cert:[['Web Application Development','Web development bootcamp specialising in Java back end.'],['Microcomputer Systems and Networks','Vocational training: computer assembly and maintenance, operating systems, networks and services.']]
+},
+gl:{
+ title:'Portfolio · Sistemas e Desenvolvemento',
+ 'intro.h':'Benvido ao meu<br>portfolio','intro.sub':'Sistemas · Soporte IT · Desenvolvemento','intro.hint':'Desliza para ver máis',
+ 'nav.home':'Inicio','nav.about':'Sobre min','nav.contact':'Contacto',
+ 'hero.kick':'Dispoñible para proxectos freelance','hero.h':'Técnico de Sistemas<span>&amp; Desenvolvedor</span>',
+ 'hero.lead':'Case 5 anos resolvendo incidencias, implantando sistemas e facendo que a tecnoloxía funcione para as persoas que a usan. Back end en Java, webs a medida e apps que resolven problemas reais do día a día.',
+ 'tag.sup':'Soporte N1/N2','tag.ku':'Key user SGA','tag.web':'Desenvolvemento web',
+ 'btn.proj':'Ver proxectos','btn.contact':'Contactar','btn.cv':'Descargar CV',
+ 'aria.card':'Tarxeta identificativa: arrástraa co cursor','badge.role':'Técnico de Sistemas · Ourense','grab':'Agárraa e móvea',
+ 'about.p1':'Técnico de soporte con perfil de desenvolvemento. Traballo como Técnico Especialista de Soporte a Usuarios N1/N2 e son key user do novo SGA da empresa, no que participo desde o primeiro día da implantación: configuración, resolución de erros e coordinación con provedores.',
+ 'about.p2':'Formeime en Sistemas Microinformáticos e Redes e en Desenvolvemento de Aplicacións Web, e fóra do traballo constrúo webs, apps e o meu propio servidor na casa. Gústame entender como funciona todo, da rede á interface.',
+ 'about.q':'"Se algo falla, arránxoo. Se algo se repite, automatízoo."',
+ 'st.y':'anos en soporte IT','st.p':'proxectos','st.t':'titulacións','tl.t':'Traxectoria',
+ 'tl1.h':'Técnico Especialista de Soporte N1/N2','tl1.p':'Soporte a usuarios e key user do SGA. Enlace con provedores na xestión e resolución de incidencias.',
+ 'tl2.h':'Técnico de campo e técnico informático','tl2.p':'Intervencións in situ, mantemento de equipos e resolución de incidencias.',
+ 'tl3.h':'Desenvolvemento de Aplicacións Web','tl3.p':'Bootcamp de desenvolvemento con perfil back end en Java.',
+ 'tl4.h':'Sistemas Microinformáticos e Redes','tl4.p':'Hardware, sistemas operativos, redes e servizos.',
+ 'port.sub':'Proxectos, formación e tecnoloxías coas que traballo.','tab.proj':'Proxectos','tab.cert':'Formación','tab.tech':'Tecnoloxías',
+ note:'As descricións son un borrador: axústaas aos teus proxectos e engade capturas ou ligazóns a GitHub.',
+ 'ct.sub':'Tes un proxecto, unha web que mellorar ou un sistema que poñer a punto? Escríbeme.',
+ 'f.h':'Envíame unha mensaxe','f.p':'Respóndoche en menos de 24 horas.','f.n':'Nome','f.m':'Mensaxe','f.b':'Preparar email',
+ 'l.h':'Conecta comigo','l.p':'Redes e perfís profesionais.','l.li':'Perfil profesional','l.gh':'Código e proxectos','l.fv':'Webs a medida',
+ det:'Detalles →',feat:'Características principais',close:'Pechar','tk.Redes':'Redes',
+ 'mail.s':'Contacto desde o portfolio: ','mail.ok':'Abrirase o teu programa de correo coa mensaxe preparada. Se non se abre, escribe a ',
+ proj:[
+  ['App quiosco para tablets de almacén','App Android que abre a web do sistema de xestión de almacén a pantalla completa nas tablets dos operarios.',['Android','WebView'],['Pantalla completa sen barras do sistema','Acceso directo á web do SGA ao arrancar','Pensada para o uso diario dos operarios no almacén','Instalación sinxela en todos os dispositivos']],
+  ['Implantación dun SGA','Key user do novo sistema de xestión de almacén desde o primeiro día: configuración, erros e coordinación co provedor.',['SGA','Soporte','Formación'],['Detección e seguimento de incidencias co provedor','Configuración do sistema xunto ao equipo de implantación','Manual de soporte para formar a novos compañeiros','Punto de referencia para os usuarios do sistema']],
+  ['App móbil multiplataforma','Aplicación para Android e iOS con back end aloxado no meu propio servidor.',['Android','iOS','Autoaloxado'],['Unha soa base de código para Android e iOS','Servidor propio sen depender de servizos de pago','Desenvolvemento e despregamento de principio a fin']],
+  ['Homelab con CasaOS','Servidor caseiro onde desprego e probo servizos e proxectos persoais.',['Linux','CasaOS','Docker'],['Servizos autoaloxados en contedores','Contorno de probas para os meus proxectos','Administración e mantemento propios']],
+  ['Webs a medida','Páxinas web completas para clientes freelance, desde o deseño ata a publicación.',['HTML','CSS','JavaScript'],['Deseño adaptado ao móbil','Publicación e dominio','Mantemento posterior']]
+ ],
+ cert:[['Desenvolvemento de Aplicacións Web','Bootcamp de desenvolvemento web con especialización back end en Java.'],['Sistemas Microinformáticos e Redes','Ciclo de grao medio: montaxe e mantemento de equipos, sistemas operativos, redes e servizos.']]
+}};
+let LANG='es';
+const T=k=>I18N[LANG][k]??I18N.es[k]??'';
+const ICONS=['tablet','box','phone','server','web'];
+const PROJ=()=>T('proj').map(([t,d,tech,f],i)=>({ic:ICONS[i],t,d,tech,f}));
+const ORGS=['HACK A BOSS','CIFP A Carballeira'];
+const CERT=()=>T('cert').map(([t,d],i)=>({t,d,o:ORGS[i]}));
+const TECH=[['Java','#e76f00','Jv'],['JavaScript','#c9a400','JS'],['HTML','#e34c26','<>'],['CSS','#2965f1','{}'],['SQL','#336791','DB'],['Android','#3ddc84','An'],['Linux','#555','Lx'],['Docker','#1d63ed','Dk'],['Redes','#6b4bd8','Nw'],['Windows','#0078d4','Wn']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const panel=document.getElementById('panel');
+const R={
+ proj:()=>`<div class="grid">${PROJ().map((p,i)=>`<article class="card"><div class="thumb">${ico(p.ic)}</div><div class="body"><h3>${p.t}</h3><p>${p.d}</p><div class="foot"><div class="chips">${p.tech.map(x=>`<span>${x}</span>`).join('')}</div><button class="btn" data-p="${i}">${T('det')}</button></div></div></article>`).join('')}</div>`,
+ cert:()=>`<div class="grid">${CERT().map(c=>`<article class="card cert"><div class="thumb">${ico('cap')}</div><div class="body"><h3>${c.t}</h3><p>${c.d}</p><div class="chips"><span>${c.o}</span></div></div></article>`).join('')}</div>`,
+ tech:()=>`<div class="stack">${TECH.map(([n,c,a])=>`<div class="tech"><b style="background:${c}">${esc(a)}</b><span>${T('tk.'+n)||n}</span></div>`).join('')}</div>`
+};
+let cur='proj';const show=t=>{cur=t;panel.innerHTML=R[t]();document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t))};
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)show(b.dataset.t)});
+show('proj');
+document.getElementById('np').textContent=PROJ().length;
+
+const dlg=document.getElementById('dlg'),mdc=document.getElementById('mdc');
+panel.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=PROJ()[+b.dataset.p];
+ mdc.innerHTML=`<button class="x" aria-label="${T('close')}">×</button><h2>${p.t}</h2><p>${p.d}</p><h4>${T('feat')}</h4><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><h4>${T('tab.tech')}</h4><div class="chips">${p.tech.map(x=>`<span>${x}</span>`).join('')}</div>`;
+ dlg.showModal()});
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.x'))dlg.close()});
+
+/* Bienvenida ligada al scroll: se desvanece al bajar y reaparece al volver arriba */
+const introIn=document.getElementById('introIn'),hint=document.getElementById('hint');
+const onScroll=()=>{const h=innerHeight,p=Math.min(1,scrollY/(h*.6));
+ introIn.style.opacity=1-p;introIn.style.transform=`translateY(${-p*60}px) scale(${1-p*.08})`;hint.style.opacity=1-p*2.5};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* Aparición progresiva al bajar (y se vuelve a ocultar al subir, para que se repita) */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const revealer=new IntersectionObserver(es=>es.forEach(en=>{
+ if(en.isIntersecting)en.target.classList.add('on');
+ else if(en.boundingClientRect.top>0)en.target.classList.remove('on');
+}),{threshold:.12});
+const watch=root=>root.querySelectorAll('.rv').forEach(el=>revealer.observe(el));
+document.querySelectorAll('.tl li').forEach((li,i)=>{li.classList.add('rv');li.style.transitionDelay=i*.1+'s'});
+watch(document);
+document.querySelector('.tabs').addEventListener('click',()=>{panel.querySelectorAll('.card,.tech').forEach((c,i)=>{c.classList.add('rv');c.style.transitionDelay=Math.min(i,8)*.07+'s'});watch(panel)});
+panel.querySelectorAll('.card').forEach((c,i)=>{c.classList.add('rv');c.style.transitionDelay=i*.08+'s'});watch(panel);
+
+/* Tarjeta colgante con física: cinta elástica, gravedad y arrastre */
+const bz=document.getElementById('bz'),strap=document.getElementById('strap'),idc=document.getElementById('idc');
+const S={ax:0,ay:-70,L:200,x:0,y:0,vx:0,vy:0,ang:0,av:0,drag:false,ox:0,oy:0,lx:0,ly:0,lt:0};
+const layout=()=>{const W=bz.clientWidth,H=bz.clientHeight,ch=idc.offsetHeight;
+ S.ax=W/2;S.L=Math.max(110,H-30-ch-S.ay);
+ if(!S.x&&!S.y){S.x=S.ax+60;S.y=S.ay+S.L*.95;}};
+const ro=new ResizeObserver(layout);ro.observe(bz);layout();
+const local=e=>{const r=bz.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+idc.addEventListener('pointerdown',e=>{const[px,py]=local(e);S.drag=true;S.ox=px-S.x;S.oy=py-S.y;S.lx=px;S.ly=py;S.lt=performance.now();S.vx=S.vy=0;idc.setPointerCapture(e.pointerId);idc.classList.add('drag');e.preventDefault()});
+idc.addEventListener('pointermove',e=>{if(!S.drag)return;const[px,py]=local(e),t=performance.now(),dt=Math.max(8,t-S.lt)/1000;
+ let nx=px-S.ox,ny=py-S.oy;const dx=nx-S.ax,dy=ny-S.ay,d=Math.hypot(dx,dy),max=S.L*1.7;
+ if(d>max){nx=S.ax+dx/d*max;ny=S.ay+dy/d*max}
+ S.vx=S.vx*.5+((nx-S.x)/dt)*.5;S.vy=S.vy*.5+((ny-S.y)/dt)*.5;S.x=nx;S.y=ny;S.lt=t});
+const drop=e=>{if(!S.drag)return;S.drag=false;idc.classList.remove('drag');const c=2600;S.vx=Math.max(-c,Math.min(c,S.vx));S.vy=Math.max(-c,Math.min(c,S.vy))};
+idc.addEventListener('pointerup',drop);idc.addEventListener('pointercancel',drop);
+let last=performance.now();
+const tick=t=>{let dt=Math.min(.033,(t-last)/1000);last=t;
+ if(!S.drag){const g=2200,k=380;let ax=0,ay=g;const dx=S.x-S.ax,dy=S.y-S.ay,d=Math.hypot(dx,dy)||1;
+  if(d>S.L){const f=k*(d-S.L);ax-=dx/d*f;ay-=dy/d*f;
+   const vr=(S.vx*dx+S.vy*dy)/d;ax-=dx/d*vr*9;ay-=dy/d*vr*9}
+  S.vx+=ax*dt;S.vy+=ay*dt;const damp=Math.exp(-1.1*dt);S.vx*=damp;S.vy*=damp;S.x+=S.vx*dt;S.y+=S.vy*dt}
+ const dx=S.x-S.ax,dy=S.y-S.ay,d=Math.hypot(dx,dy),phi=-Math.atan2(dx,dy);
+ const target=phi+(S.drag?-S.vx*0.00012:0);S.av+=((target-S.ang)*90-S.av*9)*dt;S.ang+=S.av*dt;
+ strap.style.height=d+'px';strap.style.transform=`translate(${S.ax-11}px,${S.ay}px) rotate(${phi}rad)`;
+ idc.style.transform=`translate(${S.x-idc.offsetWidth/2}px,${S.y}px) rotate(${S.ang}rad)`;
+ requestAnimationFrame(tick)};
+requestAnimationFrame(tick);
+
+const links=[...document.querySelectorAll('nav ul a')];
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['inicio','sobre-mi','portfolio','contacto'].forEach(id=>io.observe(document.getElementById(id)));
+
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
+ const n=document.getElementById('n').value,m=document.getElementById('m').value,ok=document.getElementById('ok');
+ const url=`mailto:${EMAIL}?subject=${encodeURIComponent(T('mail.s')+n)}&body=${encodeURIComponent(m)}`;
+ ok.style.display='block';ok.innerHTML='';ok.append(T('mail.ok')+EMAIL+'.');
+ location.href=url});
+
+/* Selector de idioma: ES/EN/GL con traducción propia; el resto, traducción automática de Google */
+const BUILT=['es','en','gl'];
+const LANGS=[['es','Español'],['en','English'],['gl','Galego'],['-',''],['pt','Português'],['fr','Français'],['de','Deutsch'],['it','Italiano'],['ca','Català'],['eu','Euskara'],['nl','Nederlands'],['pl','Polski'],['ro','Română'],['sv','Svenska'],['no','Norsk'],['da','Dansk'],['fi','Suomi'],['el','Ελληνικά'],['cs','Čeština'],['hu','Magyar'],['uk','Українська'],['ru','Русский'],['tr','Türkçe'],['ar','العربية'],['he','עברית'],['hi','हिन्दी'],['zh-CN','中文 (简体)'],['ja','日本語'],['ko','한국어'],['id','Bahasa Indonesia'],['vi','Tiếng Việt'],['th','ไทย']];
+const sel=document.getElementById('langSel');
+sel.innerHTML=LANGS.map(([c,n])=>c==='-'?'<option disabled>──────────</option>':`<option value="${c}">${n}</option>`).join('');
+const markCards=()=>{panel.querySelectorAll('.card,.tech').forEach(c=>{c.classList.add('rv','on');c.style.transitionDelay='0s'})};
+const store=v=>{try{v?localStorage.setItem('lang',v):localStorage.removeItem('lang')}catch(e){}};
+const setLang=(l,anim)=>{
+ if(!I18N[l])l='es';
+ const apply=()=>{LANG=l;document.documentElement.lang=l;document.title=T('title');
+  document.querySelectorAll('[data-i]').forEach(el=>{el.innerHTML=T(el.dataset.i)});
+  document.querySelectorAll('[data-ia]').forEach(el=>el.setAttribute('aria-label',T(el.dataset.ia)));
+  show(cur);markCards();document.getElementById('np').textContent=PROJ().length;
+  if(dlg.open)dlg.close();document.body.classList.remove('fade')};
+ if(anim&&!RM){document.body.classList.add('fade');setTimeout(apply,180)}else apply()};
+
+/* Google Traductor */
+const gtCookie=()=>{const m=document.cookie.match(/(?:^|;\s*)googtrans=\/[^/]*\/([^;]+)/);return m?decodeURIComponent(m[1]):null};
+const setCookie=v=>{const h=location.hostname,exp=v?'':';expires=Thu, 01 Jan 1970 00:00:00 GMT',val=v?`/es/${v}`:'';
+ document.cookie=`googtrans=${val};path=/${exp}`;if(h&&h.includes('.'))document.cookie=`googtrans=${val};path=/;domain=.${h}${exp}`};
+const toast=html=>{let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.append(t)}
+ t.innerHTML=html;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),9000)};
+const MSG={es:['No se ha podido cargar la traducción automática.','Abrir con Google Traductor','La traducción a otros idiomas se activa cuando la web está publicada en tu propio dominio.'],
+ en:['Automatic translation could not be loaded.','Open in Google Translate','Translation into other languages works once the site is published on your own domain.'],
+ gl:['Non se puido cargar a tradución automática.','Abrir co Google Tradutor','A tradución a outros idiomas actívase cando a web está publicada no teu propio dominio.']};
+let gtState='idle',gtWant=null,prevL='es';
+const gtFail=l=>{gtState='fail';setCookie(null);if(prevL!==LANG)setLang(prevL,false);store(prevL);sel.value=prevL;const m=MSG[prevL]||MSG.es;
+ const pub=/^https?:$/.test(location.protocol)&&!/claude\.ai$|claudeusercontent\.com$|^localhost$/.test(location.hostname);
+ toast(pub?`${m[0]} <a href="https://translate.google.com/translate?sl=es&tl=${encodeURIComponent(l)}&u=${encodeURIComponent(location.href)}" target="_blank" rel="noopener">${m[1]} →</a>`:m[2])};
+const gtCombo=()=>document.querySelector('.goog-te-combo');
+const gtApply=l=>{const c=gtCombo();if(!c)return false;c.value=l;c.dispatchEvent(new Event('change'));return true};
+const gtLoad=l=>{gtWant=l;if(gtState==='ready'){if(!gtApply(l))gtFail(l);return}if(gtState==='loading')return;
+ gtState='loading';window.gtInit=()=>{try{new google.translate.TranslateElement({pageLanguage:'es',autoDisplay:false},'gt');gtState='ready';
+  let n=0;const w=setInterval(()=>{if(gtApply(gtWant)||++n>40){clearInterval(w);if(n>40)gtFail(gtWant)}},150)}catch(e){gtFail(l)}};
+ const s=document.createElement('script');s.src='https://translate.google.com/translate_a/element.js?cb=gtInit';s.onerror=()=>gtFail(l);document.head.append(s);
+ setTimeout(()=>{if(gtState==='loading')gtFail(l)},6000)};
+
+const choose=(l,anim)=>{
+ if(BUILT.includes(l)){
+  store(l);prevL=l;
+  if(gtCookie()||gtState==='ready'){setCookie(null);location.reload();return}
+  setLang(l,anim);
+ }else{
+  store(l);prevL=LANG;if(LANG!=='es')setLang('es',false);setCookie(l);gtLoad(l);
+ }};
+sel.addEventListener('change',()=>choose(sel.value,true));
+
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+const navL=(navigator.language||'es');const nav2=navL.slice(0,2).toLowerCase();
+let start=gtCookie()||saved||(BUILT.includes(nav2)?nav2:(LANGS.find(([c])=>c===navL||c===nav2)||['es'])[0]);
+sel.value=start;
+if(BUILT.includes(start))setLang(start,false);else{setLang('es',false);setCookie(start);gtLoad(start)}
+panel.querySelectorAll('.card').forEach((c,i)=>{c.classList.remove('on');c.style.transitionDelay=i*.08+'s';revealer.observe(c)});
+
+}
+</script>
+</body>
+</html>
